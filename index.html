@@ -3,416 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Felipe Turini</title>
+    <title>Felipe Turini</title>
+    <meta name="description" content="Felipe Turini, desenvolvedor .NET com olhar de segurança. APIs em C#, pentest web e projetos de IA.">
+    <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') === 'light' ? 'light' : 'dark');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Funnel+Display:wght@500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <!-- Matrix Background Effect -->
-    <div class="matrix-bg">
-        <canvas id="matrix-canvas"></canvas>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="glitch" data-text="turini.dev">turini.dev</span>
-            </div>
-            <div class="nav-menu">
-                <a href="#home" class="nav-link" data-pt="Início" data-en="Home">Início</a>
-                <a href="#about" class="nav-link" data-pt="Sobre" data-en="About">Sobre</a>
-                <a href="#education" class="nav-link" data-pt="Formação" data-en="Education">Formação</a>
-                <a href="#projects" class="nav-link" data-pt="Projetos" data-en="Projects">Projetos</a>
-                <a href="#content" class="nav-link" data-pt="Conteúdo" data-en="Content">Conteúdo</a>
-                <a href="#certifications" class="nav-link" data-pt="Certificações" data-en="Certifications">Certificações</a>
-                <a href="#contact" class="nav-link" data-pt="Contato" data-en="Contact">Contato</a>
-            </div>
-            <div class="nav-controls">
-                <button id="theme-toggle" class="control-btn">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <button id="language-toggle" class="control-btn">
-                    <i class="fas fa-globe"></i>
-                </button>
+    <a class="skip-link" href="#main" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+    <header class="site-header" id="site-header">
+        <div class="wrap bar-inner">
+            <a href="#top" class="brand">Felipe Turini</a>
+            <nav class="site-nav" id="site-nav" aria-label="Principal">
+                <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+                <a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
+                <a href="#artigos" data-pt="Artigos" data-en="Writing">Artigos</a>
+                <a href="#formacao" data-pt="Formação" data-en="Education">Formação</a>
+                <a class="only-menu" href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+            </nav>
+            <div class="controls">
+                <div class="lang" role="group" aria-label="Idioma" id="lang-switch">
+                    <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português" aria-pressed="true">PT</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+                </div>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Usar tema claro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4A8 8 0 0 1 12 20Z" fill="currentColor"/></svg></button>
+                <a class="btn solid nav-cta" href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+                <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="bar-a" d="M4 9H20"/><path class="bar-b" d="M4 15H20"/></svg></button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="typing-container">
-                <h1 class="hero-title">
-                    <span class="typing-text" data-pt="Olá, eu sou Felipe Turini" data-en="Hello, I'm Felipe Turini"></span>
-                    <span class="name-highlight">Dev, CyberSec & AI</span>
-                </h1>
-            </div>
-            <div class="hero-buttons">
-                <button class="btn-primary" data-pt="Ver Projetos" data-en="View Projects">
-                    <span>Ver Projetos</span>
-                    <i class="fas fa-arrow-right"></i>
-                </button>
-                <button class="btn-secondary" data-pt="Baixar CV" data-en="Download CV">
-                    <span>Baixar CV</span>
-                    <i class="fas fa-download"></i>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title" data-pt="Sobre Mim" data-en="About Me">
-                <span class="title-number">01</span>
-                <span class="title-text">Sobre Mim</span>
-            </h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-description" data-pt="Como estudante de Ciência da Computação, minha paixão reside na interseção entre a criação de software robusto, a proteção de sistemas contra ameaças e a aplicação de inteligência artificial para resolver problemas complexos." data-en="Developer passionate about technology and security, specialized in robust API development with .NET and vulnerability analysis. Experience in AWS deployment and implementing security practices in web applications."></p>
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <h3 data-pt="Linguagens & Frameworks" data-en="Languages & Frameworks">Linguagens & Frameworks</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag">C#</span>
-                                <span class="skill-tag">.NET 8</span>
-                                <span class="skill-tag">ASP.NET Core</span>
-                                <span class="skill-tag">Entity Framework</span>
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">SQL</span>
-                                <span class="skill-tag">C</span>
-                                <span class="skill-tag">Bash</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 data-pt="Cloud & DevOps" data-en="Cloud & DevOps">Cloud & DevOps</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag">AWS Elastic Beanstalk</span>
-                                <span class="skill-tag">AWS RDS</span>
-                                <span class="skill-tag">Git & GitHub</span>
-                                <span class="skill-tag">CI/CD</span>
-                                <span class="skill-tag">PostgreSQL</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 data-pt="Segurança da Informação" data-en="Information Security">Segurança da Informação</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag">OWASP Top 10</span>
-                                <span class="skill-tag">Pentest Web</span>
-                                <span class="skill-tag">Nmap</span>
-                                <span class="skill-tag">Metasploit</span>
-                                <span class="skill-tag">SQLMap</span>
-                                <span class="skill-tag">Análise de Vulnerabilidades</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 data-pt="Ferramentas & Conceitos" data-en="Tools & Concepts">Ferramentas & Conceitos</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag">APIs RESTful</span>
-                                <span class="skill-tag">Arquitetura em Camadas</span>
-                                <span class="skill-tag">Injeção de Dependência</span>
-                                <span class="skill-tag">TCP/IP</span>
-                                <span class="skill-tag">Linux</span>
-                                <span class="skill-tag">Zabbix</span>
-                                <span class="skill-tag">Grafana</span>
-                            </div>
-                        </div>
+    <main id="main">
+        <section id="top" class="hero">
+            <canvas class="figure" aria-hidden="true"></canvas>
+            <div class="wrap">
+            <div class="hero-head">
+                <div class="hero-text">
+                    <h1><span>Felipe Turini</span><span class="sr-only">, </span><span class="role" data-pt="Desenvolvedor .NET com olhar de segurança" data-en=".NET developer with a security mindset">Desenvolvedor .NET com olhar de segurança</span></h1>
+                    <p data-pt="Construo APIs em C#/.NET e estudo como atacá‑las, para entregar código mais protegido. Bauru, SP." data-en="I build APIs in C#/.NET and study how to attack them, so the code I ship is better protected. Bauru, Brazil.">Construo APIs em C#/.NET e estudo como atacá‑las, para entregar código mais protegido. Bauru, SP.</p>
+                    <div class="links">
+                        <a class="btn solid" href="#projetos" data-pt="Ver projetos" data-en="See projects">Ver projetos</a>
+                        <a class="btn" href="cv-felipe-turini.pdf" download="Felipe_Turini_CV.pdf" data-pt="Baixar CV" data-en="Download CV">Baixar CV</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <h2 class="section-title" data-pt="Formação" data-en="Education">
-                <span class="title-number">02</span>
-                <span class="title-text">Formação</span>
-            </h2>
-            <div class="education-content">
-                <div class="education-item">
-                    <div class="education-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="education-details">
-                        <h3 class="education-degree" data-pt="Ciências da Computação" data-en="Computer Science">Ciências da Computação</h3>
-                        <p class="education-university">UNISAGRADO - Bauru, SP</p>
-                        <p class="education-period" data-pt="Conclusão: 2026" data-en="Completion: 2026">Conclusão: 2026</p>
-                        <div class="education-status">
-                            <i class="fas fa-clock"></i>
-                            <span data-pt="Em andamento" data-en="In Progress">Em andamento</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="app" id="app">
+                <div class="side" id="filters" role="group"></div>
+                <div class="list" id="list"></div>
+                <div class="detail" id="detail" aria-live="polite"></div>
             </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title" data-pt="Projetos" data-en="Projects">
-                <span class="title-number">03</span>
-                <span class="title-text">Projetos</span>
-            </h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-terminal"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/jturini/python-netcat" class="project-link" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://github.com/jturini/python-netcat" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title" data-pt="PyCat - Network Tool em Python" data-en="PyCat - Python Network Tool">PyCat - Network Tool em Python</h3>
-                    <p class="project-description" data-pt="Ferramenta de rede baseada no netcat implementada em Python para fins de estudo em programação, sockets, redes e cybersegurança. Implementa funções TCP básicas, execução remota de comandos, transferência de arquivos e criação de reverse shells." data-en="Network tool based on netcat implemented in Python for study purposes in programming, sockets, networks and cybersecurity. Implements basic TCP functions, remote command execution, file transfer, and reverse shell creation."></p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Sockets</span>
-                        <span class="tech-tag">TCP</span>
-                        <span class="tech-tag">Networking</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/jturini/brain-cancer-detection-cnn" class="project-link" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://cancerdetectionproject.streamlit.app/" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title" data-pt="Detecção de Câncer Cerebral com CNN" data-en="Brain Cancer Detection with CNN">Detecção de Câncer Cerebral com CNN</h3>
-                    <p class="project-description" data-pt="Aplicativo web construído com Streamlit para detectar câncer cerebral através de ressonância magnética usando Redes Neurais Convolucionais (CNN) com PyTorch. Aplicação completa de Deep Learning com 96% de acurácia." data-en="Web application built with Streamlit to detect brain cancer through MRI using Convolutional Neural Networks (CNN) with PyTorch. Complete Deep Learning application with 96% accuracy."></p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">Streamlit</span>
-                        <span class="tech-tag">CNN</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-warehouse"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="http://controleestoqueapp-env.eba-m5myyqe6.us-east-2.elasticbeanstalk.com/swagger/index.html" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title" data-pt="API de Controle de Estoque" data-en="Inventory Control API">API de Controle de Estoque</h3>
-                    <p class="project-description" data-pt="API RESTful completa para controle de estoque desenvolvida com .NET 8 e ASP.NET Core. Deploy na AWS Elastic Beanstalk com banco PostgreSQL. Implementa arquitetura em camadas, injeção de dependência e documentação Swagger." data-en="Complete RESTful API for inventory control developed with .NET 8 and ASP.NET Core. Deployed on AWS Elastic Beanstalk with PostgreSQL database. Implements layered architecture, dependency injection and Swagger documentation."></p>
-                    <div class="project-tech">
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">.NET 8</span>
-                        <span class="tech-tag">ASP.NET Core</span>
-                        <span class="tech-tag">Entity Framework</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">AWS</span>
-                    </div>
-                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Content Section -->
-    <section id="content" class="content">
-        <div class="container">
-            <h2 class="section-title" data-pt="Conteúdo" data-en="Content">
-                <span class="title-number">04</span>
-                <span class="title-text">Conteúdo</span>
-            </h2>
-            
-            <!-- Medium Articles -->
-            <div class="content-section">
-                <div class="content-header">
-                    <div class="content-icon">
-                        <i class="fab fa-medium"></i>
-                    </div>
-                    <h3 class="content-title" data-pt="Artigos no Medium" data-en="Medium Articles">Artigos no Medium</h3>
-                    <a href="https://medium.com/@cyberturini" target="_blank" class="content-link" data-pt="Ver todos os artigos" data-en="View all articles">
-                        <span>Ver todos os artigos</span>
-                        <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-                <div class="articles-grid">
-                    <a href="https://medium.com/@cyberturini/hacking-into-a-misconfigured-apache-tomcat-webserver-and-defending-it-later-a373345956ee" target="_blank" class="article-card article-link">
-                        <div class="article-image">
-                            <div class="article-placeholder">
-                                <i class="fas fa-server"></i>
-                            </div>
-                        </div>
-                        <div class="article-content">
-                            <div class="article-meta">
-                                <span class="article-date" data-pt="6 Ago, 2025" data-en="Aug 6, 2025">6 Ago, 2025</span>
-                                <span class="article-read-time" data-pt="8 min de leitura" data-en="8 min read">8 min de leitura</span>
-                            </div>
-                            <h4 class="article-title" data-pt="Hacking into a misconfigured Apache Tomcat webserver (and defending it later)" data-en="Hacking into a misconfigured Apache Tomcat webserver (and defending it later)">Hacking into a misconfigured Apache Tomcat webserver (and defending it later)</h4>
-                            <p class="article-excerpt" data-pt="Um guia prático sobre como explorar vulnerabilidades comuns em servidores Apache Tomcat mal configurados e as melhores práticas para defendê-los..." data-en="A practical guide on how to exploit common vulnerabilities in misconfigured Apache Tomcat servers and best practices to defend them..."></p>
-                            
-                            <div class="article-read-more">
-                                <span data-pt="Ler no Medium" data-en="Read on Medium">Ler no Medium</span>
-                                <i class="fas fa-external-link-alt"></i>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://medium.com/@cyberturini/simplifying-cybersecurity-what-network-protocols-are-and-why-you-should-actually-learn-them-f1b143d69554" target="_blank" class="article-card article-link">
-                        <div class="article-image">
-                            <div class="article-placeholder">
-                                <i class="fas fa-network-wired"></i>
-                            </div>
-                        </div>
-                        <div class="article-content">
-                            <div class="article-meta">
-                                <span class="article-date" data-pt="29 Jul, 2025" data-en="Jul 29, 2025">29 Jul, 2025</span>
-                                <span class="article-read-time" data-pt="5 min de leitura" data-en="5 min read">5 min de leitura</span>
-                            </div>
-                            <h4 class="article-title" data-pt="Simplifying Cybersecurity: What Network Protocols Are and Why You Should Actually learn them" data-en="Simplifying Cybersecurity: What Network Protocols Are and Why You Should Actually learn them">Simplifying Cybersecurity: What Network Protocols Are and Why You Should Actually learn them</h4>
-                            <p class="article-excerpt" data-pt="Uma explicação clara e prática sobre protocolos de rede, sua importância na cybersegurança e por que todo profissional de segurança deve conhecê-los..." data-en="A clear and practical explanation about network protocols, their importance in cybersecurity and why every security professional should know them..."></p>
-                            
-                            <div class="article-read-more">
-                                <span data-pt="Ler no Medium" data-en="Read on Medium">Ler no Medium</span>
-                                <i class="fas fa-external-link-alt"></i>
-                            </div>
-                        </div>
-                    </a>
-                </div>
+        <section id="sobre" class="wrap">
+            <div class="intro"><h2 data-pt="Back‑end e segurança ofensiva" data-en="Back‑end and offensive security">Back‑end e segurança ofensiva</h2><p data-pt="Sou formado em Ciência da Computação pela UNISAGRADO. No back‑end, trabalho com C#, .NET 8, PostgreSQL e AWS. Em segurança, estudo pentest web e OWASP Top 10." data-en="I hold a Computer Science degree from UNISAGRADO. On the back end I work with C#, .NET 8, PostgreSQL and AWS. In security I study web pentesting and the OWASP Top 10.">Sou formado em Ciência da Computação pela UNISAGRADO. No back‑end, trabalho com C#, .NET 8, PostgreSQL e AWS. Em segurança, estudo pentest web e OWASP Top 10.</p></div>
+            <div class="cells">
+                <article class="cell c5">
+                    <div class="visual"><div class="fig" aria-hidden="true"><ul class="query">
+                        <li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5C7 5 6.500 6 6.500 7.500V9.500C6.500 11 6 12 4.500 12 6 12 6.500 13 6.500 14.500V16.500C6.500 18 7 19 9 19M15 5C17 5 17.500 6 17.500 7.500V9.500C17.500 11 18 12 19.500 12 18 12 17.500 13 17.500 14.500V16.500C17.500 18 17 19 15 19"/></svg></i><b>.NET 8</b><span>Framework</span><code>GET /produtos/<em>4</em></code></li>
+                        <li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4 15 20M4.500 9H20M4 15H19.500"/></svg></i><b>C#</b><span data-pt="Linguagem" data-en="Language">Linguagem</span><code>db.Produtos<wbr>.FindAsync(<em>4</em>)</code></li>
+                        <li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.800"/><path d="M5 6V18C5 19.500 8 20.800 12 20.800S19 19.500 19 18V6M5 12C5 13.500 8 14.800 12 14.800S19 13.500 19 12"/></svg></i><b>Postgres</b><span data-pt="Banco" data-en="Database">Banco</span><code>SELECT * FROM produtos WHERE id&nbsp;=&nbsp;<em>4</em></code></li></ul></div></div>
+                    <h3>Back‑end</h3>
+                    <p data-pt="C#, .NET 8, ASP.NET Core, APIs REST, PostgreSQL, Python" data-en="C#, .NET 8, ASP.NET Core, REST APIs, PostgreSQL, Python">C#, .NET 8, ASP.NET Core, APIs REST, PostgreSQL, Python</p>
+                </article>
+                <article class="cell c7">
+                    <div class="visual"><div class="fig hub" aria-hidden="true"><i class="node a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20C5 15.800 8 14 12 14S19 15.800 19.500 20Z"/></svg></i><i class="node core"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.800V11.200C5 15.700 7.900 19.300 12 21 16.100 19.300 19 15.700 19 11.200V5.800L12 3Z"/></svg></i><i class="node b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500H14L18.500 8V20.500H6ZM14 3.500V8H18.500M9 12.500H15M9 16H13"/></svg></i><i class="node c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="15.500" r="4"/><path d="M11.500 12.500 19.500 4.500M16 8 18.500 10.500"/></svg></i><i class="node d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18 6"/></svg></i><i class="node e"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.500 3.500 12 8 16.500M16 7.500 20.500 12 16 16.500M13.500 5 10.500 19"/></svg></i>
+                        <svg class="wires" viewBox="0 0 300 160"><path d="M80 40H104M196 40H220M46 72V96M150 82V98M254 72V96M70 126H122M178 126H230"/><g><circle cx="80" cy="40" r="2.500"/><circle cx="220" cy="40" r="2.500"/><circle cx="46" cy="96" r="2.500"/><circle cx="150" cy="98" r="2.500"/><circle cx="254" cy="96" r="2.500"/><circle cx="122" cy="126" r="2.500"/><circle cx="178" cy="126" r="2.500"/></g></svg></div></div>
+                    <h3 data-pt="Segurança" data-en="Security">Segurança</h3>
+                    <p>OWASP Top 10, Nmap, Metasploit, SQLMap</p>
+                </article>
+                <article class="cell c7">
+                    <div class="visual"><div class="fig" aria-hidden="true"><div class="panel"><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 18.500H17A4 4 0 0 0 17.600 10.550 5.500 5.500 0 0 0 7 9.600 4.500 4.500 0 0 0 7.500 18.500Z"/></svg></i><div><b>AWS</b><span>Elastic Beanstalk, RDS</span></div><i class="bar"></i><b class="ready" data-pt="Publicado" data-en="Deployed">Publicado</b></div>
+                        <div class="flow"><span class="chip">Git</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M14 7 19 12 14 17"/></svg><span class="chip">CI/CD</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M14 7 19 12 14 17"/></svg><span class="chip">Deploy</span></div></div></div>
+                    <h3 data-pt="Cloud e DevOps" data-en="Cloud and DevOps">Cloud e DevOps</h3>
+                    <p>AWS (Elastic Beanstalk, RDS), Git, CI/CD</p>
+                </article>
+                <article class="cell c5">
+                    <div class="visual"><div class="fig chart" aria-hidden="true"><svg viewBox="0 0 280 150" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-opacity=".28"/><stop offset="1" stop-opacity="0"/></linearGradient></defs>
+                        <path class="ticks" d="M10 18V140M30 34V138M50 22V134M70 40V128M90 16V120M110 30V112M130 20V104M150 36V92M170 14V80M190 30V66M210 18V58M230 32V52M250 10V40"/>
+                        <path fill="url(#area)" d="M0 148C24 138 36 134 50 130 74 122 90 114 116 100 142 88 150 70 176 56 206 46 226 48 262 22V150H0Z"/><path class="line" d="M0 148C24 138 36 134 50 130 74 122 90 114 116 100 142 88 150 70 176 56 206 46 226 48 262 22"/></svg><i style="left:17.900%;top:86.700%"></i><i style="left:41.400%;top:66.700%"></i><i style="left:62.900%;top:37.300%"></i><i style="left:93.600%;top:14.700%"></i></div></div>
+                    <h3>Infra</h3>
+                    <p>Linux, TCP/IP, Zabbix, Grafana, Bash</p>
+                </article>
             </div>
+        </section>
 
-            <!-- YouTube Channel -->
-            <div class="content-section">
-                <div class="content-header">
-                    <div class="content-icon">
-                        <i class="fab fa-youtube"></i>
-                    </div>
-                    <h3 class="content-title" data-pt="Canal do YouTube (em breve)" data-en="YouTube Channel (soon)">Canal do YouTube (em breve)</h3>
-                    <a href="https://www.youtube.com/@cyberturini" target="_blank" class="content-link" data-pt="Ver canal completo" data-en="View full channel">
-                        <span>Ver canal completo</span>
-                        <i class="fas fa-external-link-alt"></i>
-                    </a>
+        <section id="projetos" class="wrap">
+            <div class="intro"><h2 data-pt="Projetos" data-en="Projects">Projetos</h2><p data-pt="Uma API, uma ferramenta de rede e uma rede neural." data-en="An API, a network tool and a neural network.">Uma API, uma ferramenta de rede e uma rede neural.</p></div>
+            <article class="project" id="p-api">
+                <div class="about">
+                    <h3 data-pt="API de Controle de Estoque" data-en="Inventory Control API">API de Controle de Estoque</h3>
+                    <p data-pt="API em .NET 8 com PostgreSQL, hospedada na AWS e documentada com Swagger." data-en="A .NET 8 API with PostgreSQL, hosted on AWS and documented with Swagger.">API em .NET 8 com PostgreSQL, hospedada na AWS e documentada com Swagger.</p>
+                    <p class="stack">C#, ASP.NET Core, Entity Framework</p>
+                    <div class="links"><a class="btn" href="http://controleestoqueapp-env.eba-m5myyqe6.us-east-2.elasticbeanstalk.com/swagger/index.html" target="_blank" rel="noopener" data-pt="Testar no Swagger" data-en="Try it in Swagger">Testar no Swagger</a></div>
                 </div>
-                <div class="youtube-content">
-            
-                    <div class="videos-grid">
-                        <a href="https://www.youtube.com/watch?v=xy_NKN75Jhw&list=RDxy_NKN75Jhw&start_radio=1" target="_blank" class="video-card video-link">
-                            <div class="video-thumbnail">
-                               <img src="https://img.youtube.com/vi/qcmMF1tz0dSs/maxresdefault.jpg" 
-                                     alt="Thumbnail do vídeo" 
-                                     class="video-thumbnail-img"
-                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="video-placeholder" style="display: none;">
-                                    <i class="fas fa-play"></i>
-                                </div>
-                                <div class="video-duration">--:--</div>
-                            </div>
-                            <div class="video-info">
-                                <h4 class="video-title" data-pt="Me conheça!" data-en="Me conheça!">Me conheça!</h4>
-                                <div class="video-meta">
-                                    <span class="video-views" data-pt="Visualizações" data-en="Views">Visualizações</span>
-                                    <span class="video-date" data-pt="YouTube" data-en="YouTube">YouTube</span>
-                                </div>
-                                <div class="video-watch-more">
-                                    <span data-pt="Assistir no YouTube" data-en="Watch on YouTube">Assistir no YouTube</span>
-                                    <i class="fas fa-external-link-alt"></i>
-                                </div>
-                            </div>
-                        </a>
+                <div class="visual" id="fig-api">
+                    <div class="scene" aria-hidden="true">
+                        <ul id="api-rack"><li><div class="slots"></div><b>24</b><span data-pt="Teclado" data-en="Keyboard">Teclado</span></li><li><div class="slots"></div><b>8</b><span data-pt="Monitor" data-en="Monitor">Monitor</span></li><li><div class="slots"></div><b>31</b><span data-pt="Mouse" data-en="Mouse">Mouse</span></li><li><div class="slots"></div><b>0</b><span data-pt="Webcam" data-en="Webcam">Webcam</span></li></ul>
+                        <div class="calls"><ul id="api-calls"></ul></div>
                     </div>
+                    <button class="icon-btn play" type="button" aria-label="Pausar animação"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6V18M15 6V18"/><path class="i-play" d="M8.500 6 17.500 12 8.500 18Z"/></svg></button>
                 </div>
+            </article>
+            <article class="project" id="p-pycat">
+                <div class="about">
+                    <h3>PyCat</h3>
+                    <p data-pt="Ferramenta de rede em Python, feita com sockets TCP para praticar a comunicação em baixo nível." data-en="A Python network tool built on TCP sockets to practise low-level communication.">Ferramenta de rede em Python, feita com sockets TCP para praticar a comunicação em baixo nível.</p>
+                    <p class="stack">Python, Sockets, TCP</p>
+                    <div class="links"><a class="btn" href="https://github.com/jturini/python-netcat" target="_blank" rel="noopener" data-pt="Código" data-en="Code">Código</a></div>
+                </div>
+                <div class="visual" id="fig-pycat">
+                    <div class="scene session" aria-hidden="true">
+                        <div class="term"><b data-pt="Servidor" data-en="Server">Servidor</b><div class="screen" id="nc-server"></div></div>
+                        <div class="link" id="nc-link"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 0V50H92V100"/></svg><span id="nc-note"></span></div>
+                        <div class="term client"><b data-pt="Cliente" data-en="Client">Cliente</b><div class="screen" id="nc-client"></div></div>
+                    </div>
+                    <button class="icon-btn play" type="button" aria-label="Pausar animação"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6V18M15 6V18"/><path class="i-play" d="M8.500 6 17.500 12 8.500 18Z"/></svg></button>
+                </div>
+            </article>
+            <article class="project" id="p-cnn">
+                <div class="about">
+                    <h3 data-pt="Detecção de Câncer Cerebral" data-en="Brain Cancer Detection">Detecção de Câncer Cerebral</h3>
+                    <p data-pt="Rede neural convolucional em PyTorch, com interface em Streamlit. Projeto de estudo, sem uso diagnóstico." data-en="A convolutional neural network in PyTorch with a Streamlit interface. A study project, not for diagnostic use.">Rede neural convolucional em PyTorch, com interface em Streamlit. Projeto de estudo, sem uso diagnóstico.</p>
+                    <p class="stack">Python, PyTorch, Streamlit</p>
+                    <div class="links"><a class="btn" href="https://github.com/jturini/brain-cancer-detection-cnn" target="_blank" rel="noopener" data-pt="Código" data-en="Code">Código</a><a class="btn" href="https://cancerdetectionproject.streamlit.app/" target="_blank" rel="noopener" data-pt="Abrir aplicação" data-en="Open the app">Abrir aplicação</a></div>
+                </div>
+                <div class="visual" id="fig-cnn">
+                    <div class="scene" aria-hidden="true">
+                        <canvas id="cnn-canvas"></canvas>
+                        <div class="score"><b id="cnn-pct">96%</b><span data-pt="de acurácia" data-en="accuracy">de acurácia</span><span id="cnn-count">77 de 80 imagens de teste certas</span></div>
+                    </div>
+                    <button class="icon-btn play" type="button" aria-label="Pausar animação"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6V18M15 6V18"/><path class="i-play" d="M8.500 6 17.500 12 8.500 18Z"/></svg></button>
+                </div>
+            </article>
+        </section>
+
+        <section id="artigos" class="wrap">
+            <div class="intro"><h2 data-pt="Artigos" data-en="Writing">Artigos</h2><p data-pt="Escrevo sobre o que estudo: configurações inseguras no Apache Tomcat e protocolos de rede." data-en="I write about what I study: insecure Apache Tomcat setups and network protocols.">Escrevo sobre o que estudo: configurações inseguras no Apache Tomcat e protocolos de rede.</p></div>
+            <ul class="log">
+                <li><time datetime="2025-08-06" data-pt="6 ago 2025" data-en="Aug 6, 2025">6 ago 2025</time>
+                    <a href="https://medium.com/@cyberturini/hacking-into-a-misconfigured-apache-tomcat-webserver-and-defending-it-later-a373345956ee" target="_blank" rel="noopener"><h3 lang="en">Hacking into a misconfigured Apache Tomcat webserver (and defending it later)</h3><p data-pt="Como explorar falhas comuns em servidores Tomcat mal configurados e, depois, como fechá-las." data-en="How to exploit common flaws in misconfigured Tomcat servers, and then how to close them.">Como explorar falhas comuns em servidores Tomcat mal configurados e, depois, como fechá-las.</p><span data-pt="8 min de leitura" data-en="8 min read">8 min de leitura</span></a></li>
+                <li><time datetime="2025-07-29" data-pt="29 jul 2025" data-en="Jul 29, 2025">29 jul 2025</time>
+                    <a href="https://medium.com/@cyberturini/simplifying-cybersecurity-what-network-protocols-are-and-why-you-should-actually-learn-them-f1b143d69554" target="_blank" rel="noopener"><h3 lang="en">Simplifying Cybersecurity: What Network Protocols Are and Why You Should Actually Learn Them</h3><p data-pt="O que são protocolos de rede e por que quem trabalha com segurança precisa entendê-los de verdade." data-en="What network protocols are, and why anyone working in security needs to really understand them.">O que são protocolos de rede e por que quem trabalha com segurança precisa entendê-los de verdade.</p><span data-pt="5 min de leitura" data-en="5 min read">5 min de leitura</span></a></li>
+            </ul>
+            <div class="links after-log"><a class="btn" href="https://medium.com/@cyberturini" target="_blank" rel="noopener" data-pt="Ler no Medium" data-en="Read on Medium">Ler no Medium</a></div>
+        </section>
+
+        <section id="formacao" class="wrap">
+            <div class="intro"><h2 data-pt="Formação" data-en="Education">Formação</h2><p data-pt="Graduação concluída e duas certificações de segurança em andamento." data-en="A completed degree and two security certifications in progress.">Graduação concluída e duas certificações de segurança em andamento.</p></div>
+            <div class="records">
+                <div class="record"><h3><i class="status done" aria-hidden="true"></i><span data-pt="Concluído" data-en="Completed">Concluído</span></h3>
+                    <ul><li><h4 data-pt="Ciência da Computação" data-en="Computer Science">Ciência da Computação</h4><p data-pt="Bacharelado na UNISAGRADO, em Bauru" data-en="Bachelor’s degree, UNISAGRADO, Bauru, Brazil">Bacharelado na UNISAGRADO, em Bauru</p></li></ul></div>
+                <div class="record"><h3><i class="status doing" aria-hidden="true"></i><span data-pt="Em andamento" data-en="In progress">Em andamento</span></h3>
+                    <ul><li><h4>Solyd Certified Pentester (SYCP)</h4><p>Solyd Offensive Security</p></li>
+                        <li><h4>Certified Red Team Analyst (CRTA)</h4><p>CyberWarFare Labs</p></li></ul></div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="certifications">
-        <div class="container">
-            <h2 class="section-title" data-pt="Certificações" data-en="Certifications">
-                <span class="title-number">05</span>
-                <span class="title-text">Certificações</span>
-            </h2>
-            <div class="certifications-grid">
-                <div class="cert-card">
-                    <div class="cert-badge">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3 class="cert-title">SYCP</h3>
-                    <p class="cert-issuer">Solyd Offensive Security</p>
-                    <p class="cert-date" data-pt="Solyd Certified Penetration Tester" data-en="In Progress">Em andamento</p>
-                    <div class="cert-status in-progress">
-                        <i class="fas fa-clock"></i>
-                        <span data-pt="Em andamento" data-en="In Progress">Em andamento</span>
-                    </div>
-                </div>
-
-                <div class="cert-card">
-                    <div class="cert-badge">
-                        <i class="fas fa-crosshairs"></i>
-                    </div>
-                    <h3 class="cert-title">CRTA</h3>
-                    <p class="cert-issuer">Cyber Warfare</p>
-                    <p class="cert-date" data-pt="Cyber Warfare Red Team Analyst" data-en="In Progress">Em andamento</p>
-                    <div class="cert-status in-progress">
-                        <i class="fas fa-clock"></i>
-                        <span data-pt="Em andamento" data-en="In Progress">Em andamento</span>
-                    </div>
-                </div>
+        <section id="contato" class="wrap contact">
+            <div><h2 data-pt="Vamos conversar?" data-en="Shall we talk?">Vamos conversar?</h2>
+            <p data-pt="Procurando alguém para back‑end ou segurança? Me chame." data-en="Looking for someone for back‑end or security work? Get in touch.">Procurando alguém para back‑end ou segurança? Me chame.</p></div>
+            <div class="links">
+                <a class="btn solid" href="mailto:ffturini@gmail.com" data-pt="Enviar e-mail" data-en="Send an email">Enviar e-mail</a>
+                <a class="btn" href="https://www.linkedin.com/in/felipe-jeske-turini/" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn" href="https://github.com/jturini" target="_blank" rel="noopener">GitHub</a>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title" data-pt="Contato" data-en="Contact">
-                <span class="title-number">06</span>
-                <span class="title-text">Contato</span>
-            </h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3 data-pt="Vamos trabalhar juntos?" data-en="Let's work together?">Vamos trabalhar juntos?</h3>
-                    <p data-pt="Estou sempre interessado em novos projetos e desafios de segurança. Entre em contato!" data-en="I'm always interested in new projects and security challenges. Get in touch!"></p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <span>ffturini@gmail.com</span>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fas fa-phone"></i>
-                            <span>+55 (14) 997152467</span>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Bauru - São Paulo, Brasil</span>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://github.com/jturini" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/felipe-jeske-turini/" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2024  Felipe Jeske Turini. <span data-pt="Todos os direitos reservados." data-en="All rights reserved.">Todos os direitos reservados.</span></p>
-            </div>
-        </div>
-    </footer>
-
+    <footer><div class="wrap">
+        <p>&copy; <span id="year">2026</span> Felipe Jeske Turini</p>
+        <p class="direct"><a href="mailto:ffturini@gmail.com">ffturini@gmail.com</a><a href="tel:+5514997152467">+55 14 99715-2467</a></p>
+    </div></footer>
     <script src="script.js"></script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="hood.js"></script>
+    <script src="figures.js"></script>
+    <script src="vendor/motion.js"></script>
+    <script src="interactions.js"></script>
+    <script src="ascii.js"></script>
 </body>
 </html>
