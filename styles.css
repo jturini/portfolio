@@ -17,8 +17,8 @@
     --done: #5E6AD2;
     /* Surfaces and everything drawn on them: ink is the colour lines and tints are made of */
     --ink: 255, 255, 255;
-    /* ASCII strength: weakest and strongest point of the hooded figure, then the field by the footer */
-    --faint: 0.07; --full: 0.5; --field: 0.3;
+    /* ASCII strength of the field by the footer */
+    --field: 0.3;
     --sheet: #0D0E0F;
     --well: #0D0E0F;
     --shade: #090A0B;
@@ -50,7 +50,7 @@
     --on-solid: #FFFFFF;
     --doing: #C79600;
     --ink: 12, 14, 18;
-    --faint: 0.24; --full: 1; --field: 0.62;
+    --field: 0.62;
     --sheet: #FFFFFF;
     --well: #F3F4F6;
     --shade: #F8F9FA;
@@ -117,7 +117,7 @@ button { font: inherit; font-feature-settings: inherit; letter-spacing: inherit;
 .is-open .bar-b { transform: translateY(-3px) rotate(-45deg); }
 
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-/* Buttons come apart into points at one end, like the figure in the hero. Reaching for
+/* Buttons come apart into points at one end. Reaching for
    one pulls it whole: the points run off to the right and the label settles in the middle. */
 .btn { --fill: color-mix(in srgb, var(--bg) 88%, var(--text)); --loose: 40px; --near: 1rem; --far: 2.4rem;
     position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; height: 2.5rem; padding-inline: var(--near) var(--far); border-radius: 8px; font-size: 0.9375rem; font-weight: 510; white-space: nowrap; transition: padding 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -134,7 +134,7 @@ h2 { font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.06; }
 h3 { font-size: 1.0625rem; font-weight: 510; letter-spacing: -0.014em; line-height: 1.4; }
 
 /* ---------- Hero ---------- */
-.hero-head { position: relative; display: flex; align-items: flex-end; min-height: clamp(34rem, 37vw, 46rem); padding-block: 4rem 3.5rem; }
+.hero-head { position: relative; display: flex; align-items: flex-end; min-height: clamp(28rem, 31vw, 38rem); padding-block: 4rem 3.5rem; }
 .hero-text { position: relative; max-width: 41rem; }
 h1 { font-family: 'Funnel Display', 'Inter', sans-serif; font-weight: 500; font-size: clamp(1.95rem, 3.2vw, 2.875rem); line-height: 1.14; letter-spacing: -0.025em; font-feature-settings: normal; color: var(--title); }
 h1 span { display: block; }
@@ -144,12 +144,10 @@ h1.grainy { color: transparent; }
 h1 canvas { position: absolute; left: -90px; top: -90px; pointer-events: none; }
 .hero-text p { max-width: 30rem; text-wrap: pretty; margin-bottom: 1.9rem; color: var(--text-2); font-size: 1.0625rem; }
 .hero-text .who { margin-block: 1.4rem 0.2rem; color: var(--text); }
-/* The hero is one field of characters, edge to edge: drifting dust, and the hooded figure
-   on the right, sitting behind the app window (hood.js draws both) */
+/* Drifting dust behind the hero, edge to edge (dust.js) */
 .hero { position: relative; overflow: clip; margin-block: -4rem; padding-block: 4rem; }
 .hero > .wrap { position: relative; }
 .dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.figure { position: absolute; left: 48vw; top: 4.75rem; width: 54vw; height: 64.5vw; color: var(--text); pointer-events: none; }
 
 /* ---------- App window: everything Felipe has out, in one list ---------- */
 .app, .visual { --raise: var(--raise-2); background: var(--sheet); }
@@ -489,9 +487,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     .site-nav a + a { border-top: 1px solid var(--hair); }
     body:has(.is-open) { overflow: hidden; }
 
-    .hero-head { display: block; min-height: 0; padding-block: 17.5rem 2rem; }
-    /* Wider than the screen, cropped so the hood stays centred above the text */
-    .figure { left: calc(50% - 17rem); top: 4rem; width: 34rem; height: 40.6rem; -webkit-mask-image: linear-gradient(#000 38%, rgba(0, 0, 0, 0.4) 52%); mask-image: linear-gradient(#000 38%, rgba(0, 0, 0, 0.4) 52%); }
+    .hero-head { display: block; min-height: 0; padding-block: 7rem 2.5rem; }
     .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; }
     .side { justify-content: space-between; gap: 0; padding-inline: 0.4rem; }
     .side button { padding-inline: 0.6rem; }

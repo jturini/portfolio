@@ -1,6 +1,6 @@
 /* Motion (motion.dev) answers what the visitor does, and assembles the
    "About" figures once, in the order the real thing would happen.
-   GSAP keeps the continuous scenes (hood.js, figures.js).
+   GSAP keeps the continuous scenes (dust.js, figures.js).
    Under reduced motion none of this runs and everything is simply in place. */
 (function () {
     'use strict';
