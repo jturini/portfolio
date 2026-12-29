@@ -3,416 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Felipe Turini</title>
+    <title>Felipe Turini</title>
+    <meta name="description" content="Felipe Turini, cibersegurança e redes. Ferramentas de segurança, artigos e experiência em suporte e infraestrutura.">
+    <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') === 'light' ? 'light' : 'dark');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Funnel+Display:wght@500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <!-- Matrix Background Effect -->
-    <div class="matrix-bg">
-        <canvas id="matrix-canvas"></canvas>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="glitch" data-text="turini.dev">turini.dev</span>
-            </div>
-            <div class="nav-menu">
-                <a href="#home" class="nav-link" data-pt="Início" data-en="Home">Início</a>
-                <a href="#about" class="nav-link" data-pt="Sobre" data-en="About">Sobre</a>
-                <a href="#education" class="nav-link" data-pt="Formação" data-en="Education">Formação</a>
-                <a href="#projects" class="nav-link" data-pt="Projetos" data-en="Projects">Projetos</a>
-                <a href="#content" class="nav-link" data-pt="Conteúdo" data-en="Content">Conteúdo</a>
-                <a href="#certifications" class="nav-link" data-pt="Certificações" data-en="Certifications">Certificações</a>
-                <a href="#contact" class="nav-link" data-pt="Contato" data-en="Contact">Contato</a>
-            </div>
-            <div class="nav-controls">
-                <button id="theme-toggle" class="control-btn">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <button id="language-toggle" class="control-btn">
-                    <i class="fas fa-globe"></i>
-                </button>
+    <a class="skip-link" href="#main" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
+    <header class="site-header" id="site-header">
+        <div class="wrap bar-inner">
+            <a href="#top" class="brand">Felipe Turini</a>
+            <nav class="site-nav" id="site-nav" aria-label="Principal">
+                <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+                <a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
+                <a href="#experiencia" data-pt="Experiência" data-en="Experience">Experiência</a>
+                <a href="#artigos" data-pt="Artigos" data-en="Writing">Artigos</a>
+                <a href="#formacao" data-pt="Formação" data-en="Education">Formação</a>
+                <a class="only-menu" href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+            </nav>
+            <div class="controls">
+                <div class="lang" role="group" aria-label="Idioma" id="lang-switch">
+                    <button type="button" data-lang="pt" lang="pt-BR" aria-label="Português" aria-pressed="true">PT</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+                </div>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Usar tema claro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4A8 8 0 0 1 12 20Z" fill="currentColor"/></svg></button>
+                <a class="btn solid nav-cta" href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+                <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="bar-a" d="M4 9H20"/><path class="bar-b" d="M4 15H20"/></svg></button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div class="typing-container">
-                <h1 class="hero-title">
-                    <span class="typing-text" data-pt="Olá, eu sou Felipe Turini" data-en="Hello, I'm Felipe Turini"></span>
-                    <span class="name-highlight">Dev, CyberSec & AI</span>
-                </h1>
-            </div>
-            <div class="hero-buttons">
-                <button class="btn-primary" data-pt="Ver Projetos" data-en="View Projects">
-                    <span>Ver Projetos</span>
-                    <i class="fas fa-arrow-right"></i>
-                </button>
-                <button class="btn-secondary" data-pt="Baixar CV" data-en="Download CV">
-                    <span>Baixar CV</span>
-                    <i class="fas fa-download"></i>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title" data-pt="Sobre Mim" data-en="About Me">
-                <span class="title-number">01</span>
-                <span class="title-text">Sobre Mim</span>
-            </h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-description" data-pt="Como estudante de Ciência da Computação, minha paixão reside na interseção entre a criação de software robusto, a proteção de sistemas contra ameaças e a aplicação de inteligência artificial para resolver problemas complexos." data-en="Developer passionate about technology and security, specialized in robust API development with .NET and vulnerability analysis. Experience in AWS deployment and implementing security practices in web applications."></p>
-                    <div class="skills-grid">
-                        <div class="skill-category">
-                            <h3 data-pt="Linguagens & Frameworks" data-en="Languages & Frameworks">Linguagens & Frameworks</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag">C#</span>
-                                <span class="skill-tag">.NET 8</span>
-                                <span class="skill-tag">ASP.NET Core</span>
-                                <span class="skill-tag">Entity Framework</span>
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">SQL</span>
-                                <span class="skill-tag">C</span>
-                                <span class="skill-tag">Bash</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 data-pt="Cloud & DevOps" data-en="Cloud & DevOps">Cloud & DevOps</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag">AWS Elastic Beanstalk</span>
-                                <span class="skill-tag">AWS RDS</span>
-                                <span class="skill-tag">Git & GitHub</span>
-                                <span class="skill-tag">CI/CD</span>
-                                <span class="skill-tag">PostgreSQL</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 data-pt="Segurança da Informação" data-en="Information Security">Segurança da Informação</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag">OWASP Top 10</span>
-                                <span class="skill-tag">Pentest Web</span>
-                                <span class="skill-tag">Nmap</span>
-                                <span class="skill-tag">Metasploit</span>
-                                <span class="skill-tag">SQLMap</span>
-                                <span class="skill-tag">Análise de Vulnerabilidades</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <h3 data-pt="Ferramentas & Conceitos" data-en="Tools & Concepts">Ferramentas & Conceitos</h3>
-                            <div class="skill-tags">
-                                <span class="skill-tag">APIs RESTful</span>
-                                <span class="skill-tag">Arquitetura em Camadas</span>
-                                <span class="skill-tag">Injeção de Dependência</span>
-                                <span class="skill-tag">TCP/IP</span>
-                                <span class="skill-tag">Linux</span>
-                                <span class="skill-tag">Zabbix</span>
-                                <span class="skill-tag">Grafana</span>
-                            </div>
-                        </div>
+    <main id="main">
+        <section id="top" class="hero">
+            <canvas class="figure" aria-hidden="true"></canvas>
+            <div class="wrap">
+            <div class="hero-head">
+                <div class="hero-text">
+                    <h1><span data-pt="Estudo como atacar" data-en="I study how to attack">Estudo como atacar</span> <span data-pt="para saber defender." data-en="so I know how to defend.">para saber defender.</span></h1>
+                    <p class="who" data-pt="Felipe Turini, cibersegurança e redes em São Paulo, SP." data-en="Felipe Turini, cybersecurity and networks in São Paulo, Brazil.">Felipe Turini, cibersegurança e redes em São Paulo, SP.</p>
+                    <p data-pt="Gosto de quebrar coisas para entender como elas funcionam. Hoje faço isso praticando pentest web, CTF e bug bounty." data-en="I like breaking things to understand how they work. These days I do it through web pentesting, CTFs and bug bounty.">Gosto de quebrar coisas para entender como elas funcionam. Hoje faço isso praticando pentest web, CTF e bug bounty.</p>
+                    <div class="links">
+                        <a class="btn solid" href="#projetos" data-pt="Ver projetos" data-en="See projects">Ver projetos</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <h2 class="section-title" data-pt="Formação" data-en="Education">
-                <span class="title-number">02</span>
-                <span class="title-text">Formação</span>
-            </h2>
-            <div class="education-content">
-                <div class="education-item">
-                    <div class="education-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <div class="education-details">
-                        <h3 class="education-degree" data-pt="Ciências da Computação" data-en="Computer Science">Ciências da Computação</h3>
-                        <p class="education-university">UNISAGRADO - Bauru, SP</p>
-                        <p class="education-period" data-pt="Conclusão: 2026" data-en="Completion: 2026">Conclusão: 2026</p>
-                        <div class="education-status">
-                            <i class="fas fa-clock"></i>
-                            <span data-pt="Em andamento" data-en="In Progress">Em andamento</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="app" id="app">
+                <div class="side" id="filters" role="group"></div>
+                <div class="list" id="list"></div>
+                <div class="detail" id="detail" aria-live="polite"></div>
             </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title" data-pt="Projetos" data-en="Projects">
-                <span class="title-number">03</span>
-                <span class="title-text">Projetos</span>
-            </h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-terminal"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/jturini/python-netcat" class="project-link" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://github.com/jturini/python-netcat" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title" data-pt="PyCat - Network Tool em Python" data-en="PyCat - Python Network Tool">PyCat - Network Tool em Python</h3>
-                    <p class="project-description" data-pt="Ferramenta de rede baseada no netcat implementada em Python para fins de estudo em programação, sockets, redes e cybersegurança. Implementa funções TCP básicas, execução remota de comandos, transferência de arquivos e criação de reverse shells." data-en="Network tool based on netcat implemented in Python for study purposes in programming, sockets, networks and cybersecurity. Implements basic TCP functions, remote command execution, file transfer, and reverse shell creation."></p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Sockets</span>
-                        <span class="tech-tag">TCP</span>
-                        <span class="tech-tag">Networking</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/jturini/brain-cancer-detection-cnn" class="project-link" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://cancerdetectionproject.streamlit.app/" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title" data-pt="Detecção de Câncer Cerebral com CNN" data-en="Brain Cancer Detection with CNN">Detecção de Câncer Cerebral com CNN</h3>
-                    <p class="project-description" data-pt="Aplicativo web construído com Streamlit para detectar câncer cerebral através de ressonância magnética usando Redes Neurais Convolucionais (CNN) com PyTorch. Aplicação completa de Deep Learning com 96% de acurácia." data-en="Web application built with Streamlit to detect brain cancer through MRI using Convolutional Neural Networks (CNN) with PyTorch. Complete Deep Learning application with 96% accuracy."></p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">PyTorch</span>
-                        <span class="tech-tag">Streamlit</span>
-                        <span class="tech-tag">CNN</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-warehouse"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="http://controleestoqueapp-env.eba-m5myyqe6.us-east-2.elasticbeanstalk.com/swagger/index.html" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <h3 class="project-title" data-pt="API de Controle de Estoque" data-en="Inventory Control API">API de Controle de Estoque</h3>
-                    <p class="project-description" data-pt="API RESTful completa para controle de estoque desenvolvida com .NET 8 e ASP.NET Core. Deploy na AWS Elastic Beanstalk com banco PostgreSQL. Implementa arquitetura em camadas, injeção de dependência e documentação Swagger." data-en="Complete RESTful API for inventory control developed with .NET 8 and ASP.NET Core. Deployed on AWS Elastic Beanstalk with PostgreSQL database. Implements layered architecture, dependency injection and Swagger documentation."></p>
-                    <div class="project-tech">
-                        <span class="tech-tag">C#</span>
-                        <span class="tech-tag">.NET 8</span>
-                        <span class="tech-tag">ASP.NET Core</span>
-                        <span class="tech-tag">Entity Framework</span>
-                        <span class="tech-tag">PostgreSQL</span>
-                        <span class="tech-tag">AWS</span>
-                    </div>
-                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Content Section -->
-    <section id="content" class="content">
-        <div class="container">
-            <h2 class="section-title" data-pt="Conteúdo" data-en="Content">
-                <span class="title-number">04</span>
-                <span class="title-text">Conteúdo</span>
-            </h2>
-            
-            <!-- Medium Articles -->
-            <div class="content-section">
-                <div class="content-header">
-                    <div class="content-icon">
-                        <i class="fab fa-medium"></i>
-                    </div>
-                    <h3 class="content-title" data-pt="Artigos no Medium" data-en="Medium Articles">Artigos no Medium</h3>
-                    <a href="https://medium.com/@cyberturini" target="_blank" class="content-link" data-pt="Ver todos os artigos" data-en="View all articles">
-                        <span>Ver todos os artigos</span>
-                        <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-                <div class="articles-grid">
-                    <a href="https://medium.com/@cyberturini/hacking-into-a-misconfigured-apache-tomcat-webserver-and-defending-it-later-a373345956ee" target="_blank" class="article-card article-link">
-                        <div class="article-image">
-                            <div class="article-placeholder">
-                                <i class="fas fa-server"></i>
-                            </div>
-                        </div>
-                        <div class="article-content">
-                            <div class="article-meta">
-                                <span class="article-date" data-pt="6 Ago, 2025" data-en="Aug 6, 2025">6 Ago, 2025</span>
-                                <span class="article-read-time" data-pt="8 min de leitura" data-en="8 min read">8 min de leitura</span>
-                            </div>
-                            <h4 class="article-title" data-pt="Hacking into a misconfigured Apache Tomcat webserver (and defending it later)" data-en="Hacking into a misconfigured Apache Tomcat webserver (and defending it later)">Hacking into a misconfigured Apache Tomcat webserver (and defending it later)</h4>
-                            <p class="article-excerpt" data-pt="Um guia prático sobre como explorar vulnerabilidades comuns em servidores Apache Tomcat mal configurados e as melhores práticas para defendê-los..." data-en="A practical guide on how to exploit common vulnerabilities in misconfigured Apache Tomcat servers and best practices to defend them..."></p>
-                            
-                            <div class="article-read-more">
-                                <span data-pt="Ler no Medium" data-en="Read on Medium">Ler no Medium</span>
-                                <i class="fas fa-external-link-alt"></i>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://medium.com/@cyberturini/simplifying-cybersecurity-what-network-protocols-are-and-why-you-should-actually-learn-them-f1b143d69554" target="_blank" class="article-card article-link">
-                        <div class="article-image">
-                            <div class="article-placeholder">
-                                <i class="fas fa-network-wired"></i>
-                            </div>
-                        </div>
-                        <div class="article-content">
-                            <div class="article-meta">
-                                <span class="article-date" data-pt="29 Jul, 2025" data-en="Jul 29, 2025">29 Jul, 2025</span>
-                                <span class="article-read-time" data-pt="5 min de leitura" data-en="5 min read">5 min de leitura</span>
-                            </div>
-                            <h4 class="article-title" data-pt="Simplifying Cybersecurity: What Network Protocols Are and Why You Should Actually learn them" data-en="Simplifying Cybersecurity: What Network Protocols Are and Why You Should Actually learn them">Simplifying Cybersecurity: What Network Protocols Are and Why You Should Actually learn them</h4>
-                            <p class="article-excerpt" data-pt="Uma explicação clara e prática sobre protocolos de rede, sua importância na cybersegurança e por que todo profissional de segurança deve conhecê-los..." data-en="A clear and practical explanation about network protocols, their importance in cybersecurity and why every security professional should know them..."></p>
-                            
-                            <div class="article-read-more">
-                                <span data-pt="Ler no Medium" data-en="Read on Medium">Ler no Medium</span>
-                                <i class="fas fa-external-link-alt"></i>
-                            </div>
-                        </div>
-                    </a>
-                </div>
+        <section id="sobre" class="wrap">
+            <div class="intro"><h2 data-pt="Segurança com base em redes" data-en="Security grounded in networks">Segurança com base em redes</h2><p data-pt="Sou formado em Ciência da Computação pela UNISAGRADO. Comecei pela infraestrutura e pelo suporte, e uso essa base para estudar segurança ofensiva." data-en="I hold a Computer Science degree from UNISAGRADO. I started in infrastructure and support, and I build on that to study offensive security.">Sou formado em Ciência da Computação pela UNISAGRADO. Comecei pela infraestrutura e pelo suporte, e uso essa base para estudar segurança ofensiva.</p></div>
+            <div class="cells">
+                <article class="cell c5">
+                    <div class="visual"><div class="fig chart" aria-hidden="true"><svg viewBox="0 0 280 150" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-opacity=".28"/><stop offset="1" stop-opacity="0"/></linearGradient></defs>
+                        <path class="ticks" d="M10 18V140M30 34V138M50 22V134M70 40V128M90 16V120M110 30V112M130 20V104M150 36V92M170 14V80M190 30V66M210 18V58M230 32V52M250 10V40"/>
+                        <path fill="url(#area)" d="M0 148C24 138 36 134 50 130 74 122 90 114 116 100 142 88 150 70 176 56 206 46 226 48 262 22V150H0Z"/><path class="line" d="M0 148C24 138 36 134 50 130 74 122 90 114 116 100 142 88 150 70 176 56 206 46 226 48 262 22"/></svg><i style="left:17.900%;top:86.700%"></i><i style="left:41.400%;top:66.700%"></i><i style="left:62.900%;top:37.300%"></i><i style="left:93.600%;top:14.700%"></i></div></div>
+                    <h3 data-pt="Redes e suporte" data-en="Networks and support">Redes e suporte</h3>
+                    <p data-pt="Redes TCP/IP, Linux, firewall SonicWall, Zabbix, Grafana, Help Desk N1 e N2" data-en="TCP/IP networks, Linux, SonicWall firewall, Zabbix, Grafana, L1 and L2 help desk">Redes TCP/IP, Linux, firewall SonicWall, Zabbix, Grafana, Help Desk N1 e N2</p>
+                </article>
+                <article class="cell c7">
+                    <div class="visual"><div class="fig hub" aria-hidden="true"><i class="node a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20C5 15.800 8 14 12 14S19 15.800 19.500 20Z"/></svg></i><i class="node core"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.800V11.200C5 15.700 7.900 19.300 12 21 16.100 19.300 19 15.700 19 11.200V5.800L12 3Z"/></svg></i><i class="node b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500H14L18.500 8V20.500H6ZM14 3.500V8H18.500M9 12.500H15M9 16H13"/></svg></i><i class="node c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.500" cy="15.500" r="4"/><path d="M11.500 12.500 19.500 4.500M16 8 18.500 10.500"/></svg></i><i class="node d"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18 6"/></svg></i><i class="node e"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.500 3.500 12 8 16.500M16 7.500 20.500 12 16 16.500M13.500 5 10.500 19"/></svg></i>
+                        <svg class="wires" viewBox="0 0 300 160"><path d="M80 40H104M196 40H220M46 72V96M150 82V98M254 72V96M70 126H122M178 126H230"/><g><circle cx="80" cy="40" r="2.500"/><circle cx="220" cy="40" r="2.500"/><circle cx="46" cy="96" r="2.500"/><circle cx="150" cy="98" r="2.500"/><circle cx="254" cy="96" r="2.500"/><circle cx="122" cy="126" r="2.500"/><circle cx="178" cy="126" r="2.500"/></g></svg></div></div>
+                    <h3 data-pt="Segurança" data-en="Security">Segurança</h3>
+                    <p>Pentest web, OWASP Top 10, MITRE ATT&amp;CK, CTI, Nmap, Metasploit, SQLMap</p>
+                </article>
+                <article class="cell c7">
+                    <div class="visual"><div class="fig" aria-hidden="true"><div class="panel"><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="7" r="2"/><circle cx="5.500" cy="17" r="2"/><circle cx="18.500" cy="12" r="2"/><path d="M7.400 7.800 16.600 11.200M7.400 16.200 16.600 12.800"/></svg></i><div><b>PyTorch</b><span data-pt="Rede neural convolucional" data-en="Convolutional neural network">Rede neural convolucional</span></div><i class="bar"></i><b class="ready" data-pt="96% de acerto" data-en="96% accuracy">96% de acerto</b></div>
+                        <div class="flow"><span class="chip" data-pt="Imagem" data-en="Image">Imagem</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M14 7 19 12 14 17"/></svg><span class="chip">CNN</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M14 7 19 12 14 17"/></svg><span class="chip" data-pt="Resultado" data-en="Result">Resultado</span></div></div></div>
+                    <h3 data-pt="Inteligência artificial" data-en="Artificial intelligence">Inteligência artificial</h3>
+                    <p data-pt="PyTorch, redes neurais, visão computacional, Streamlit" data-en="PyTorch, neural networks, computer vision, Streamlit">PyTorch, redes neurais, visão computacional, Streamlit</p>
+                </article>
+                <article class="cell c5">
+                    <div class="visual"><div class="fig" aria-hidden="true"><ul class="query">
+                        <li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H19M13 6 19 12 13 18"/></svg></i><b>API</b><span data-pt="Rota" data-en="Route">Rota</span><code>GET /usuarios/<em>4</em></code></li>
+                        <li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5C7 5 6.500 6 6.500 7.500V9.500C6.500 11 6 12 4.500 12 6 12 6.500 13 6.500 14.500V16.500C6.500 18 7 19 9 19M15 5C17 5 17.500 6 17.500 7.500V9.500C17.500 11 18 12 19.500 12 18 12 17.500 13 17.500 14.500V16.500C17.500 18 17 19 15 19"/></svg></i><b data-pt="Serviço" data-en="Service">Serviço</b><span data-pt="Código" data-en="Code">Código</span><code>buscarUsuario(<em>4</em>)</code></li>
+                        <li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.800"/><path d="M5 6V18C5 19.500 8 20.800 12 20.800S19 19.500 19 18V6M5 12C5 13.500 8 14.800 12 14.800S19 13.500 19 12"/></svg></i><b>Postgres</b><span data-pt="Banco" data-en="Database">Banco</span><code>SELECT * FROM usuarios WHERE id&nbsp;=&nbsp;<em>4</em></code></li></ul></div></div>
+                    <h3>Back‑end</h3>
+                    <p data-pt="APIs REST, PostgreSQL, Python, C#, ASP.NET Core" data-en="REST APIs, PostgreSQL, Python, C#, ASP.NET Core">APIs REST, PostgreSQL, Python, C#, ASP.NET Core</p>
+                </article>
             </div>
+        </section>
 
-            <!-- YouTube Channel -->
-            <div class="content-section">
-                <div class="content-header">
-                    <div class="content-icon">
-                        <i class="fab fa-youtube"></i>
-                    </div>
-                    <h3 class="content-title" data-pt="Canal do YouTube (em breve)" data-en="YouTube Channel (soon)">Canal do YouTube (em breve)</h3>
-                    <a href="https://www.youtube.com/@cyberturini" target="_blank" class="content-link" data-pt="Ver canal completo" data-en="View full channel">
-                        <span>Ver canal completo</span>
-                        <i class="fas fa-external-link-alt"></i>
-                    </a>
+        <section id="projetos" class="wrap">
+            <div class="intro"><h2 data-pt="Projetos" data-en="Projects">Projetos</h2><p data-pt="Ferramentas de segurança e de rede, e uma rede neural." data-en="Security and network tools, and a neural network.">Ferramentas de segurança e de rede, e uma rede neural.</p></div>
+            <article class="project" id="p-hunter">
+                <div class="about">
+                    <h3>PoC Hunter</h3>
+                    <p data-pt="Busca exploits públicos de uma CVE no GitHub e no ExploitDB, consulta o NIST e a CISA e dá uma nota de confiança a cada repositório." data-en="Finds public exploits for a CVE on GitHub and ExploitDB, checks NIST and CISA, and gives every repository a trust score.">Busca exploits públicos de uma CVE no GitHub e no ExploitDB, consulta o NIST e a CISA e dá uma nota de confiança a cada repositório.</p>
+                    <p data-pt="A nota ajuda a separar provas de conceito reais de arquivos falsos ou maliciosos." data-en="The score helps tell real proofs of concept from fake or malicious files.">A nota ajuda a separar provas de conceito reais de arquivos falsos ou maliciosos.</p>
+                    <p class="stack">Python, NIST NVD, CISA KEV</p>
+                    <div class="links"><a class="btn" href="https://github.com/jturini/PoC_Hunter" target="_blank" rel="noopener" data-pt="Código" data-en="Code">Código</a></div>
                 </div>
-                <div class="youtube-content">
-            
-                    <div class="videos-grid">
-                        <a href="https://www.youtube.com/watch?v=xy_NKN75Jhw&list=RDxy_NKN75Jhw&start_radio=1" target="_blank" class="video-card video-link">
-                            <div class="video-thumbnail">
-                               <img src="https://img.youtube.com/vi/qcmMF1tz0dSs/maxresdefault.jpg" 
-                                     alt="Thumbnail do vídeo" 
-                                     class="video-thumbnail-img"
-                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                                <div class="video-placeholder" style="display: none;">
-                                    <i class="fas fa-play"></i>
-                                </div>
-                                <div class="video-duration">--:--</div>
-                            </div>
-                            <div class="video-info">
-                                <h4 class="video-title" data-pt="Me conheça!" data-en="Me conheça!">Me conheça!</h4>
-                                <div class="video-meta">
-                                    <span class="video-views" data-pt="Visualizações" data-en="Views">Visualizações</span>
-                                    <span class="video-date" data-pt="YouTube" data-en="YouTube">YouTube</span>
-                                </div>
-                                <div class="video-watch-more">
-                                    <span data-pt="Assistir no YouTube" data-en="Watch on YouTube">Assistir no YouTube</span>
-                                    <i class="fas fa-external-link-alt"></i>
-                                </div>
-                            </div>
-                        </a>
+                <div class="visual" id="fig-hunter">
+                    <div class="scene hunt" aria-hidden="true">
+                        <div class="prompt"><span>pochunter &gt;</span> <b id="ph-cmd"></b></div>
+                        <p class="intel" id="ph-intel"><span class="chip">CVSS 10.0</span><span class="chip">CISA KEV</span><span data-pt="Log4Shell, já explorada em ataques reais" data-en="Log4Shell, already exploited in real attacks">Log4Shell, já explorada em ataques reais</span></p>
+                        <ul id="ph-rows"></ul>
+                        <p class="note" data-pt="Repositórios de exemplo, com os critérios reais da ferramenta." data-en="Sample repositories, scored with the tool’s real criteria.">Repositórios de exemplo, com os critérios reais da ferramenta.</p>
                     </div>
+                    <button class="icon-btn play" type="button" aria-label="Pausar animação"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6V18M15 6V18"/><path class="i-play" d="M8.500 6 17.500 12 8.500 18Z"/></svg></button>
                 </div>
+            </article>
+            <article class="project" id="p-sense">
+                <div class="about">
+                    <h3>SecureSense Live</h3>
+                    <p data-pt="Extensão para VS Code que faz análise estática de segurança (SAST) com IA para identificar vulnerabilidades no código." data-en="A VS Code extension that runs AI-assisted static security analysis (SAST) to spot vulnerabilities in code.">Extensão para VS Code que faz análise estática de segurança (SAST) com IA para identificar vulnerabilidades no código.</p>
+                    <p class="stack" data-pt="Extensão para VS Code, SAST, IA" data-en="VS Code extension, SAST, AI">Extensão para VS Code, SAST, IA</p>
+                </div>
+                <div class="visual" id="fig-sense">
+                    <div class="scene sense" aria-hidden="true">
+                        <div class="win"><b>usuarios.py</b><ol id="ss-code"></ol></div>
+                        <div class="finding" id="ss-finding"><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.500H3ZM12 10V14M12 16.800V17"/></svg></i><div><b>SQL Injection (CWE-89)</b><span data-pt="O texto digitado pelo usuário entra direto na consulta." data-en="What the user types goes straight into the query.">O texto digitado pelo usuário entra direto na consulta.</span></div></div>
+                        <p class="note" data-pt="Ilustração de uma vulnerabilidade comum." data-en="Illustration of a common vulnerability.">Ilustração de uma vulnerabilidade comum.</p>
+                    </div>
+                    <button class="icon-btn play" type="button" aria-label="Pausar animação"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6V18M15 6V18"/><path class="i-play" d="M8.500 6 17.500 12 8.500 18Z"/></svg></button>
+                </div>
+            </article>
+            <article class="project" id="p-pycat">
+                <div class="about">
+                    <h3>PyNC</h3>
+                    <p data-pt="Ferramenta de rede em Python, feita com sockets TCP para praticar a comunicação em baixo nível." data-en="A Python network tool built on TCP sockets to practise low-level communication.">Ferramenta de rede em Python, feita com sockets TCP para praticar a comunicação em baixo nível.</p>
+                    <p class="stack">Python, Sockets, TCP</p>
+                    <div class="links"><a class="btn" href="https://github.com/jturini/python-netcat" target="_blank" rel="noopener" data-pt="Código" data-en="Code">Código</a></div>
+                </div>
+                <div class="visual" id="fig-pycat">
+                    <div class="scene session" aria-hidden="true">
+                        <div class="term"><b data-pt="Servidor" data-en="Server">Servidor</b><div class="screen" id="nc-server"></div></div>
+                        <div class="link" id="nc-link"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 0V50H92V100"/></svg><span id="nc-note"></span></div>
+                        <div class="term client"><b data-pt="Cliente" data-en="Client">Cliente</b><div class="screen" id="nc-client"></div></div>
+                    </div>
+                    <button class="icon-btn play" type="button" aria-label="Pausar animação"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6V18M15 6V18"/><path class="i-play" d="M8.500 6 17.500 12 8.500 18Z"/></svg></button>
+                </div>
+            </article>
+            <article class="project" id="p-cnn">
+                <div class="about">
+                    <h3 data-pt="Detecção de Câncer Cerebral" data-en="Brain Cancer Detection">Detecção de Câncer Cerebral</h3>
+                    <p data-pt="Rede neural convolucional em PyTorch, com interface em Streamlit. Projeto de estudo, sem uso diagnóstico." data-en="A convolutional neural network in PyTorch with a Streamlit interface. A study project, not for diagnostic use.">Rede neural convolucional em PyTorch, com interface em Streamlit. Projeto de estudo, sem uso diagnóstico.</p>
+                    <p class="stack">Python, PyTorch, Streamlit</p>
+                    <div class="links"><a class="btn" href="https://github.com/jturini/brain-cancer-detection-cnn" target="_blank" rel="noopener" data-pt="Código" data-en="Code">Código</a><a class="btn" href="https://cancerdetectionproject.streamlit.app/" target="_blank" rel="noopener" data-pt="Abrir aplicação" data-en="Open the app">Abrir aplicação</a></div>
+                </div>
+                <div class="visual" id="fig-cnn">
+                    <div class="scene" aria-hidden="true">
+                        <canvas id="cnn-canvas"></canvas>
+                        <div class="score"><b id="cnn-pct">96%</b><span data-pt="de acurácia" data-en="accuracy">de acurácia</span><span id="cnn-count">77 de 80 imagens de teste certas</span></div>
+                    </div>
+                    <button class="icon-btn play" type="button" aria-label="Pausar animação"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6V18M15 6V18"/><path class="i-play" d="M8.500 6 17.500 12 8.500 18Z"/></svg></button>
+                </div>
+            </article>
+        </section>
+
+        <section id="experiencia" class="wrap">
+            <div class="intro"><h2 data-pt="Experiência" data-en="Experience">Experiência</h2><p data-pt="Do atendimento ao usuário ao monitoramento da rede." data-en="From helping users to monitoring the network.">Do atendimento ao usuário ao monitoramento da rede.</p></div>
+            <div class="records">
+                <div class="record"><h3 data-pt="Jan a ago de 2026" data-en="Jan to Aug 2026">Jan a ago de 2026</h3>
+                    <ul><li><h4 data-pt="Suporte de TI, Help Desk N1 e N2" data-en="IT Support, L1 and L2 Help Desk">Suporte de TI, Help Desk N1 e N2</h4><p>Teknoluvas, Itapuí, SP</p><p data-pt="Único responsável pelos chamados de cerca de 35 usuários, do diagnóstico à solução." data-en="Solely responsible for tickets from around 35 users, from diagnosis to resolution.">Único responsável pelos chamados de cerca de 35 usuários, do diagnóstico à solução.</p></li></ul></div>
+                <div class="record"><h3 data-pt="Mar a jun de 2025" data-en="Mar to Jun 2025">Mar a jun de 2025</h3>
+                    <ul><li><h4 data-pt="Estágio em Infraestrutura de Redes" data-en="Network Infrastructure Internship">Estágio em Infraestrutura de Redes</h4><p>REVAL Atacado de Papelaria, Itapuí, SP</p><p data-pt="Monitoramento de redes com Zabbix e Grafana, firewall SonicWall, permissões e controle de acesso." data-en="Network monitoring with Zabbix and Grafana, SonicWall firewall, permissions and access control.">Monitoramento de redes com Zabbix e Grafana, firewall SonicWall, permissões e controle de acesso.</p></li></ul></div>
+                <div class="record"><h3 data-pt="Atividades atuais" data-en="Current activities">Atividades atuais</h3>
+                    <ul><li><h4 data-pt="Membro do Comitê Público" data-en="Public Committee member">Membro do Comitê Público</h4><p data-pt="Instituto de Defesa Cibernética (IDCiber)" data-en="Instituto de Defesa Cibernética (IDCiber), Brazil">Instituto de Defesa Cibernética (IDCiber)</p></li>
+                        <li><h4>Bug bounty</h4><p data-pt="HackerOne e Bugcrowd, em início" data-en="HackerOne and Bugcrowd, just getting started">HackerOne e Bugcrowd, em início</p></li></ul></div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="certifications">
-        <div class="container">
-            <h2 class="section-title" data-pt="Certificações" data-en="Certifications">
-                <span class="title-number">05</span>
-                <span class="title-text">Certificações</span>
-            </h2>
-            <div class="certifications-grid">
-                <div class="cert-card">
-                    <div class="cert-badge">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3 class="cert-title">SYCP</h3>
-                    <p class="cert-issuer">Solyd Offensive Security</p>
-                    <p class="cert-date" data-pt="Solyd Certified Penetration Tester" data-en="In Progress">Em andamento</p>
-                    <div class="cert-status in-progress">
-                        <i class="fas fa-clock"></i>
-                        <span data-pt="Em andamento" data-en="In Progress">Em andamento</span>
-                    </div>
-                </div>
-
-                <div class="cert-card">
-                    <div class="cert-badge">
-                        <i class="fas fa-crosshairs"></i>
-                    </div>
-                    <h3 class="cert-title">CRTA</h3>
-                    <p class="cert-issuer">Cyber Warfare</p>
-                    <p class="cert-date" data-pt="Cyber Warfare Red Team Analyst" data-en="In Progress">Em andamento</p>
-                    <div class="cert-status in-progress">
-                        <i class="fas fa-clock"></i>
-                        <span data-pt="Em andamento" data-en="In Progress">Em andamento</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title" data-pt="Contato" data-en="Contact">
-                <span class="title-number">06</span>
-                <span class="title-text">Contato</span>
-            </h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3 data-pt="Vamos trabalhar juntos?" data-en="Let's work together?">Vamos trabalhar juntos?</h3>
-                    <p data-pt="Estou sempre interessado em novos projetos e desafios de segurança. Entre em contato!" data-en="I'm always interested in new projects and security challenges. Get in touch!"></p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <span>ffturini@gmail.com</span>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fas fa-phone"></i>
-                            <span>+55 (14) 997152467</span>
-                        </div>
-                        <div class="contact-method">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Bauru - São Paulo, Brasil</span>
+        <section id="artigos" class="wrap">
+            <div class="intro"><h2 data-pt="Artigos" data-en="Writing">Artigos</h2><p data-pt="Escrevo sobre o que estudo, sempre pelos dois lados: como o ataque funciona e como evitá‑lo." data-en="I write about what I study, always from both sides: how the attack works and how to prevent it.">Escrevo sobre o que estudo, sempre pelos dois lados: como o ataque funciona e como evitá‑lo.</p></div>
+            <article class="piece">
+                <h3 lang="en"><a href="https://medium.com/@cyberturini/hacking-into-a-misconfigured-apache-tomcat-webserver-and-defending-it-later-a373345956ee" target="_blank" rel="noopener">Hacking into a misconfigured Apache Tomcat webserver (and defending it later)</a></h3>
+                <div class="gist"><p data-pt="Um laboratório completo: da varredura até o controle do servidor e, depois, o que teria impedido o ataque." data-en="A full lab: from the first scan to control of the server, and then what would have stopped it.">Um laboratório completo: da varredura até o controle do servidor e, depois, o que teria impedido o ataque.</p>
+                    <div class="meta"><a class="btn" href="https://medium.com/@cyberturini/hacking-into-a-misconfigured-apache-tomcat-webserver-and-defending-it-later-a373345956ee" target="_blank" rel="noopener" data-pt="Ler artigo" data-en="Read article">Ler artigo</a><time datetime="2025-08-06" data-pt="6 ago 2025" data-en="Aug 6, 2025">6 ago 2025</time><span data-pt="8 min de leitura" data-en="8 min read">8 min de leitura</span></div></div>
+                <div class="story" id="w-tomcat" data-side="a" data-step="4">
+                    <div class="story-top"><div class="say"><p data-at="1" data-on="a" data-only hidden data-pt="O Nmap encontra um Tomcat na porta 8080." data-en="Nmap finds a Tomcat on port 8080.">O Nmap encontra um Tomcat na porta 8080.</p><p data-at="2" data-on="a" data-only hidden data-pt="O painel ainda usa uma senha padrão, e a força bruta a encontra." data-en="The panel still uses a default password, and brute force finds it.">O painel ainda usa uma senha padrão, e a força bruta a encontra.</p><p data-at="3" data-on="a" data-only hidden data-pt="Pelo painel, o servidor recebe um .war malicioso e o executa." data-en="Through the panel, the server takes a malicious .war and runs it.">Pelo painel, o servidor recebe um .war malicioso e o executa.</p><p data-at="4" data-on="a" data-only data-pt="O próprio servidor liga para o atacante e entrega um terminal." data-en="The server itself calls the attacker and hands over a terminal.">O próprio servidor liga para o atacante e entrega um terminal.</p><p data-at="1" data-on="b" data-only hidden data-pt="O Nmap ainda encontra o Tomcat na porta 8080." data-en="Nmap still finds the Tomcat on port 8080.">O Nmap ainda encontra o Tomcat na porta 8080.</p><p data-at="2" data-on="b" data-only hidden data-pt="O painel só responde à rede interna. Sem ele, não há como enviar o arquivo." data-en="The panel only answers the internal network. Without it, there is no way to upload the file.">O painel só responde à rede interna. Sem ele, não há como enviar o arquivo.</p></div><div class="swap" role="group" aria-label="Tomcat"><button type="button" value="a" aria-pressed="true" data-pt="Ataque" data-en="Attack">Ataque</button><button type="button" value="b" aria-pressed="false" data-pt="Defesa" data-en="Defense">Defesa</button></div></div>
+                    <div class="lab" aria-hidden="true">
+                        <div class="win shell"><b data-pt="Atacante" data-en="Attacker">Atacante</b><div class="lines"><p data-at="1" class="cmd" data-pt="nmap -sV -O alvo" data-en="nmap -sV -O target">nmap -sV -O alvo</p><p data-at="1" style="--d:0.9s">445/tcp   open  SMB</p><p data-at="1" class="hit" style="--d:1.1s">8080/tcp  open  Apache Tomcat</p><p data-at="2" class="cmd">use tomcat_mgr_login</p><p data-at="2" data-on="a" style="--d:0.8s">[-] admin:admin</p><p data-at="2" data-on="a" style="--d:1.05s">[-] tomcat:tomcat</p><p data-at="2" data-on="a" class="hit" style="--d:1.4s">[+] tomcat:s3cret</p><p data-at="2" data-on="b" style="--d:0.8s">[-] 403 Forbidden</p><p data-at="2" data-on="b" style="--d:1.05s">[-] 403 Forbidden</p><p data-at="2" data-on="b" class="hit" style="--d:1.3s">[-] 403 Forbidden</p><p data-at="3" data-on="a" class="cmd">msfvenom -f war &gt; surpresa.war</p><p data-at="4" data-on="a" class="cmd">nc -lvp 443</p><p data-at="4" data-on="a" style="--d:1.1s" data-pt="servidor conectado" data-en="server connected">servidor conectado</p><p data-at="4" data-on="a" class="hit caret" style="--d:1.3s">C:\&gt; whoami</p></div></div>
+                        <div class="wire"><i></i></div>
+                        <div class="win server"><b>Tomcat</b>
+                            <div data-view="home" hidden><strong>Apache Tomcat</strong><p data-pt="Se você está vendo esta página, o Tomcat foi instalado com sucesso." data-en="If you are seeing this page, Tomcat has been installed successfully.">Se você está vendo esta página, o Tomcat foi instalado com sucesso.</p><span class="key">Manager App</span></div>
+                            <div data-view="login" hidden><dl class="ask"><dt data-pt="Usuário" data-en="Username">Usuário</dt><dd>tomcat</dd><dt data-pt="Senha" data-en="Password">Senha</dt><dd>••••••</dd></dl></div>
+                            <div data-view="apps"><ul class="apps"><li><code>/</code><span data-pt="no ar" data-en="running">no ar</span></li><li><code>/docs</code><span data-pt="no ar" data-en="running">no ar</span></li><li><code>/examples</code><span data-pt="no ar" data-en="running">no ar</span></li><li><code>/manager</code><span data-pt="no ar" data-en="running">no ar</span></li><li class="fresh" data-at="3" data-on="a"><code>/surpresa</code><span data-pt="no ar" data-en="running">no ar</span></li></ul></div>
+                            <div data-view="file" hidden><pre class="file"><span>&lt;Context privileged="true"&gt;</span><span>  &lt;Valve className="…RemoteAddrValve"</span><span class="rule">    allow="127\.…|10\.0\.0\.\d+" /&gt;</span><span>&lt;/Context&gt;</span></pre><p>context.xml</p></div>
                         </div>
                     </div>
-                    <div class="social-links">
-                        <a href="https://github.com/jturini" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/felipe-jeske-turini/" class="social-link"><i class="fab fa-linkedin"></i></a>
-                        
+                    <div class="steps"><button type="button" class="past" data-pt="Varredura" data-en="Scan">Varredura</button><button type="button" class="past" data-pt="Login" data-en="Login">Login</button><button type="button" class="past" data-pt="Envio" data-en="Upload">Envio</button><button type="button" class="past" data-pt="Shell" data-en="Shell">Shell</button></div>
+                </div>
+            </article>
+            <article class="piece">
+                <h3 lang="en"><a href="https://medium.com/@cyberturini/simplifying-cybersecurity-what-network-protocols-are-and-why-you-should-actually-learn-them-f1b143d69554" target="_blank" rel="noopener">Simplifying Cybersecurity: What Network Protocols Are and Why You Should Actually Learn Them</a></h3>
+                <div class="gist"><p data-pt="DNS, TCP, HTTP e ICMP: para que servem, como são explorados e o que fazer a respeito." data-en="DNS, TCP, HTTP and ICMP: what they are for, how they get exploited and what to do about it.">DNS, TCP, HTTP e ICMP: para que servem, como são explorados e o que fazer a respeito.</p>
+                    <div class="meta"><a class="btn" href="https://medium.com/@cyberturini/simplifying-cybersecurity-what-network-protocols-are-and-why-you-should-actually-learn-them-f1b143d69554" target="_blank" rel="noopener" data-pt="Ler artigo" data-en="Read article">Ler artigo</a><time datetime="2025-07-29" data-pt="29 jul 2025" data-en="Jul 29, 2025">29 jul 2025</time><span data-pt="5 min de leitura" data-en="5 min read">5 min de leitura</span></div></div>
+                <div class="story" id="w-tcp" data-side="a">
+                    <div class="story-top"><div class="say"><p class="a" data-pt="Três mensagens, e a conexão está aberta." data-en="Three messages, and the connection is open.">Três mensagens, e a conexão está aberta.</p><p class="b" data-pt="Ninguém envia a terceira mensagem, e as vagas acabam para quem é de verdade." data-en="Nobody sends the third message, and places run out for those who are real.">Ninguém envia a terceira mensagem, e as vagas acabam para quem é de verdade.</p></div><div class="swap" role="group" aria-label="TCP"><button type="button" value="a" aria-pressed="true" data-pt="Normal" data-en="Normal">Normal</button><button type="button" value="b" aria-pressed="false" data-pt="SYN flood" data-en="SYN flood">SYN flood</button></div></div>
+                    <div class="net" aria-hidden="true">
+                        <ul class="peers a"><li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500C5 5.700 5.700 5 6.500 5H17.500C18.300 5 19 5.700 19 6.500V15H5ZM3 18.500H21"/></svg></i><span data-pt="Cliente" data-en="Client">Cliente</span></li><li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500C5 5.700 5.700 5 6.500 5H17.500C18.300 5 19 5.700 19 6.500V15H5ZM3 18.500H21"/></svg></i><span data-pt="Cliente" data-en="Client">Cliente</span></li><li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500C5 5.700 5.700 5 6.500 5H17.500C18.300 5 19 5.700 19 6.500V15H5ZM3 18.500H21"/></svg></i><span data-pt="Cliente" data-en="Client">Cliente</span></li></ul>
+                        <ul class="peers b"><li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 7 10.500 12 5.500 17M12.500 17H18.500"/></svg></i><span data-pt="Atacante" data-en="Attacker">Atacante</span></li><li><i class="node"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.500C5 5.700 5.700 5 6.500 5H17.500C18.300 5 19 5.700 19 6.500V15H5ZM3 18.500H21"/></svg></i><span data-pt="Cliente" data-en="Client">Cliente</span></li></ul>
+                        <canvas></canvas>
+                        <div class="win host"><b data-pt="Servidor" data-en="Server">Servidor</b><div class="slots-tcp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p><span class="used">3</span> <span data-pt="de 48 vagas ocupadas" data-en="of 48 places taken">de 48 vagas ocupadas</span></p><p class="no" data-pt="Cliente sem resposta" data-en="Client gets no answer">Cliente sem resposta</p></div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
+            </article>
+            <div class="links after-log"><a class="btn" href="https://medium.com/@cyberturini" target="_blank" rel="noopener" data-pt="Perfil no Medium" data-en="Medium profile">Perfil no Medium</a></div>
+        </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2024  Felipe Jeske Turini. <span data-pt="Todos os direitos reservados." data-en="All rights reserved.">Todos os direitos reservados.</span></p>
+        <section id="formacao" class="wrap">
+            <div class="intro"><h2 data-pt="Formação" data-en="Education">Formação</h2><p data-pt="Graduação concluída e uma certificação de red team em andamento." data-en="A completed degree and a red team certification in progress.">Graduação concluída e uma certificação de red team em andamento.</p></div>
+            <div class="records">
+                <div class="record"><h3><i class="status done" aria-hidden="true"></i><span data-pt="Concluído" data-en="Completed">Concluído</span></h3>
+                    <ul><li><h4 data-pt="Ciência da Computação" data-en="Computer Science">Ciência da Computação</h4><p data-pt="Bacharelado na UNISAGRADO, em Bauru" data-en="Bachelor’s degree, UNISAGRADO, Bauru, Brazil">Bacharelado na UNISAGRADO, em Bauru</p></li></ul></div>
+                <div class="record"><h3><i class="status doing" aria-hidden="true"></i><span data-pt="Em andamento" data-en="In progress">Em andamento</span></h3>
+                    <ul><li><h4>Certified Red Team Analyst (CRTA)</h4><p>CyberWarFare Labs</p></li></ul></div>
             </div>
-        </div>
-    </footer>
+        </section>
 
+        <section id="contato" class="wrap contact">
+            <div><h2 data-pt="Vamos conversar?" data-en="Shall we talk?">Vamos conversar?</h2>
+            <p data-pt="Procurando alguém para segurança, redes ou suporte? Me chame." data-en="Looking for someone for security, networks or support? Get in touch.">Procurando alguém para segurança, redes ou suporte? Me chame.</p></div>
+            <div class="links">
+                <a class="btn solid" href="mailto:ffturini@gmail.com" data-pt="Enviar e-mail" data-en="Send an email">Enviar e-mail</a>
+                <a class="btn" href="https://www.linkedin.com/in/felipe-jeske-turini/" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn" href="https://github.com/jturini" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </section>
+    </main>
+
+    <footer><div class="wrap">
+        <p>&copy; <span id="year">2026</span> Felipe Jeske Turini</p>
+        <p class="direct"><a href="mailto:ffturini@gmail.com">ffturini@gmail.com</a></p>
+    </div></footer>
     <script src="script.js"></script>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/ScrollTrigger.min.js"></script>
+    <script src="hood.js"></script>
+    <script src="title.js"></script>
+    <script src="figures.js"></script>
+    <script src="vendor/motion.js"></script>
+    <script src="interactions.js"></script>
+    <script src="articles.js"></script>
+    <script src="ascii.js"></script>
 </body>
 </html>
